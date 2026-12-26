@@ -1,0 +1,31 @@
+﻿<UserControl x:Class="CharaRealExtension.Wpf.Views.MftView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <UserControl.Resources>
+        <Style x:Key="MftText" TargetType="TextBlock" BasedOn="{StaticResource CellText}" />
+    </UserControl.Resources>
+    <Grid Style="{StaticResource Page}">
+        <Border Style="{StaticResource Panel}">
+            <DockPanel>
+                <TextBox DockPanel.Dock="Top" ToolTip="Поиск по записям MFT"
+                         Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}" />
+                <TextBlock DockPanel.Dock="Bottom" Margin="0,10,0,0" Style="{StaticResource Muted}" Text="{Binding CountText}" />
+                <TextBlock DockPanel.Dock="Top" Margin="0,10,0,0" Style="{StaticResource Muted}"
+                           TextWrapping="Wrap" Text="{Binding Message}" />
+                <DataGrid Margin="0,10,0,0" Style="{StaticResource NeonGrid}" ItemsSource="{Binding Rows}">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Имя файла" Width="180" Binding="{Binding Name, Mode=OneWay}" ElementStyle="{StaticResource MftText}" />
+                        <DataGridTextColumn Header="Полный путь" Width="340" Binding="{Binding Path, Mode=OneWay}" ElementStyle="{StaticResource MftText}" />
+                        <DataGridTextColumn Header="Расширение" Width="120" Binding="{Binding Extension, Mode=OneWay}" ElementStyle="{StaticResource MftText}" />
+                        <DataGridTextColumn Header="Размер" Width="100" SortMemberPath="Entry.DataSize" Binding="{Binding Size, Mode=OneWay}" ElementStyle="{StaticResource MftText}" />
+                        <DataGridTextColumn Header="Изменено (MFT)" Width="170" SortMemberPath="Entry.MftChangedUtc" Binding="{Binding MftChanged, Mode=OneWay}" ElementStyle="{StaticResource MftText}" />
+                        <DataGridTextColumn Header="Статус" Width="150" Binding="{Binding Status, Mode=OneWay}" ElementStyle="{StaticResource MftText}" />
+                        <DataGridTextColumn Header="Семейство" Width="120" Binding="{Binding Family, Mode=OneWay}" ElementStyle="{StaticResource MftText}" />
+                        <DataGridTextColumn Header="Уверенность" Width="120" SortMemberPath="Entry.Confidence" Binding="{Binding Confidence, Mode=OneWay}" ElementStyle="{StaticResource MftText}" />
+                        <DataGridTextColumn Header="MFT ID" Width="100" SortMemberPath="Entry.RecordNumber" Binding="{Binding Record, Mode=OneWay}" ElementStyle="{StaticResource MftText}" />
+                    </DataGrid.Columns>
+                </DataGrid>
+            </DockPanel>
+        </Border>
+    </Grid>
+</UserControl>

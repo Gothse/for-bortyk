@@ -1,0 +1,92 @@
+<infra:ShellWindow x:Class="CharaRealExtension.Wpf.MainWindow"
+                   xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                   xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                   xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+                   xmlns:infra="clr-namespace:CharaRealExtension.Wpf.Infrastructure"
+                   xmlns:views="clr-namespace:CharaRealExtension.Wpf.Views"
+                   Title="CharaRealExtension" Width="1440" Height="880" MinWidth="1100" MinHeight="700"
+                   Icon="/Resources/CharaRealExtension.ico"
+                   WindowStartupLocation="CenterScreen" ExtendsContentIntoTitleBar="True"
+                   WindowBackdropType="None" Background="{StaticResource WindowBrush}"
+                   Foreground="{StaticResource TextBrush}">
+    <!-- Фон самого окна переопределяет тема Wpf.Ui. -->
+    <Grid Background="{StaticResource WindowBrush}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="200" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <Border Grid.RowSpan="2" Background="{StaticResource PanelBrush}"
+                BorderBrush="{StaticResource LineBrush}" BorderThickness="0,0,1,0" />
+        <ui:TitleBar Grid.ColumnSpan="2" Title="CharaRealExtension" />
+
+        <Grid Grid.Row="1" Margin="0,16,0,0" VerticalAlignment="Top">
+            <ListBox Background="Transparent" BorderThickness="0" Padding="0"
+                     SelectedIndex="{Binding SelectedPage}" ItemContainerStyle="{StaticResource NavItem}">
+                <ListBoxItem>
+                    <StackPanel Orientation="Horizontal">
+                        <ui:SymbolIcon Symbol="Folder24" FontSize="20" />
+                        <TextBlock Margin="12,0,0,0" VerticalAlignment="Center" Text="Источники" />
+                    </StackPanel>
+                </ListBoxItem>
+                <ListBoxItem>
+                    <StackPanel Orientation="Horizontal">
+                        <ui:SymbolIcon Symbol="DocumentSearch24" FontSize="20" />
+                        <TextBlock Margin="12,0,0,0" VerticalAlignment="Center" Text="Результаты" />
+                    </StackPanel>
+                </ListBoxItem>
+                <ListBoxItem>
+                    <StackPanel Orientation="Horizontal">
+                        <ui:SymbolIcon Symbol="Database24" FontSize="20" />
+                        <TextBlock Margin="12,0,0,0" VerticalAlignment="Center" Text="MFT" />
+                    </StackPanel>
+                </ListBoxItem>
+            </ListBox>
+            <Border Width="3" Height="24" Margin="2,12,0,0" CornerRadius="2" IsHitTestVisible="False"
+                    HorizontalAlignment="Left" VerticalAlignment="Top" Background="{StaticResource NeonBrush}">
+                <Border.RenderTransform>
+                    <TranslateTransform x:Name="IndicatorShift" />
+                </Border.RenderTransform>
+            </Border>
+        </Grid>
+
+        <Grid Grid.Row="1" Grid.Column="1" Margin="16">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="250" />
+            </Grid.ColumnDefinitions>
+
+            <UniformGrid Grid.ColumnSpan="2" Rows="1" Margin="-6,0,-6,16">
+                <HeaderedContentControl Margin="6,0" Style="{StaticResource StatCard}" Header="Всего файлов" Content="{Binding TotalFiles}" />
+                <HeaderedContentControl Margin="6,0" Style="{StaticResource StatCard}" Header="Несоответствия"
+                                        Tag="{StaticResource ErrorBrush}" Content="{Binding Mismatch}" />
+                <HeaderedContentControl Margin="6,0" Style="{StaticResource StatCard}" Header="MFT записей"
+                                        Tag="{StaticResource CyanBrush}" Content="{Binding Mft.TotalCount}" />
+                <HeaderedContentControl Margin="6,0" Style="{StaticResource StatCard}" Header="Статус" Content="{Binding StatusText}" />
+            </UniformGrid>
+
+            <views:SourcesView x:Name="Sources" Grid.Row="1" />
+            <views:ResultsView x:Name="Results" Grid.Row="1" DataContext="{Binding Results}" />
+            <views:MftView x:Name="Mft" Grid.Row="1" DataContext="{Binding Mft}" />
+            <views:ScanPanel Grid.Row="1" Grid.Column="1" Margin="16,0,0,0" />
+
+            <StackPanel Grid.Row="2" Grid.ColumnSpan="2" Margin="0,14,0,0">
+                <ProgressBar Height="4" Value="{Binding Percent, Mode=OneWay}" IsIndeterminate="{Binding IsIndeterminate, Mode=OneWay}"
+                             Foreground="{StaticResource NeonBrush}" />
+                <DockPanel Margin="0,8,0,0">
+                    <TextBlock Style="{StaticResource Muted}" Text="{Binding ProcessedText}" />
+                    <TextBlock Style="{StaticResource Muted}" Margin="20,0,0,0" Text="{Binding CurrentFile, StringFormat=Текущий файл: {0}}" />
+                </DockPanel>
+            </StackPanel>
+        </Grid>
+    </Grid>
+</infra:ShellWindow>
